@@ -17,7 +17,7 @@ Location DbTxtFileStrategy::findCity (std::string name, std::string countryCode)
     int countRes=0;
     std::string line;
     if (!dbfile.is_open()) {
-        //logger.log(Logger::LogLevel::Error,"Cannot open DB file "+dbfilename);
+        LogNotify("Cannot open DB file "+dbfilename,LogLevel::Error);
         return loc;
     }
     while (std::getline(dbfile, line)) {
