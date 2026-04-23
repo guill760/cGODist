@@ -42,14 +42,14 @@ enum class LogLevel {
 
 class ILoggerObserver {
 public:
-    virtual ~ILoggerObserver(){};
+    virtual ~ILoggerObserver()= default;
     virtual void Update(const std::string &msg,LogLevel level ) = 0;
 };
 using LoggerObsPtr=std::shared_ptr<ILoggerObserver>;
 
 class ILoggingSubject {
 public:
-    virtual ~ILoggingSubject(){};
+    virtual ~ILoggingSubject()= default;
     virtual void Attach(LoggerObsPtr observerPtr ) = 0;
     virtual void LogNotify(const std::string& msg,const LogLevel& level) = 0;
 };
@@ -117,12 +117,12 @@ public:
  */
 std::vector<std::string> splitString(const std::string &str, char delimiter);
 void displayHeaderAlert(const std::string& alertMsg);
-std::string double_to_string(const double num);
-std::string int2str(const unsigned long long num);
+std::string double_to_string(double num);
+std::string int2str(unsigned long long num);
 int str2int(const std::string& in);
 std::string locationToString(const Location& loc);
 void displayLocation(const Location& loc);
-void displayOneLineIdxList(const Location& locA, const int id);
+void displayOneLineIdxList(const Location& locA, int id);
 long double dist(const Location& A, const Location& B) ;
 void calculateDisplayDistanceLineResult(const Location& locA, const Location& locB);
 std::string userSpecialInput(const std::string& quest);
